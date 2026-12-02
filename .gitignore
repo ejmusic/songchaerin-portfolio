@@ -1,0 +1,11 @@
+# 미사용 대용량 마스터 영상(90.2MB) 및 로컬 전용 실행 배치 파일 제외
+intro-film/
+포트폴리오_열기.bat
+
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

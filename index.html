@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONG CHAERIN — 2026 PORTFOLIO | 정화예술대학교 웹툰애니메이션과</title>
+  <meta name="description" content="정화예술대학교 웹툰애니메이션과 송채린 학생의 2026 일러스트레이션 디지털 아트북 & 매거진 아카이브." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SONG CHAERIN — 2026 DIGITAL ARTBOOK & LOOKBOOK" />
+  <meta property="og:description" content="정화예술대학교 웹툰애니메이션과 송채린 학생의 2026 일러스트레이션 디지털 아트북 & 매거진 아카이브." />
+  <meta property="og:image" content="assets/hero-poster.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070912'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%231442FF'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23F6F7FB'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="cobalt">
+  <!-- Smooth Multi-Layer Overlap Crossfade Ambient Stage -->
+  <canvas id="ambientStage" aria-hidden="true"></canvas>
+  <!-- Water Wake Trailer & Wide Concentric Ripple Click Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Cobalt Water-Drop Prism Cursor -->
+  <div id="prismCursor" class="prism-cursor" aria-hidden="true">
+    <div class="prism-ring"></div>
+    <div class="prism-core"></div>
+    <span class="prism-label">VIEW</span>
+  </div>
+
+  <!-- Top Editorial Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <a href="#intro" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">SONG CHAERIN</span>
+      <span class="brand-divider">/</span>
+      <span class="brand-dept">정화예술대학교 웹툰애니메이션과</span>
+    </a>
+
+    <nav class="site-nav" aria-label="포트폴리오 섹션 탐색">
+      <a href="#intro" class="nav-link active" data-section="intro">00 INTRO</a>
+      <a href="#contents" class="nav-link" data-section="contents">01 INDEX</a>
+      <a href="#chapter1" class="nav-link" data-section="chapter1">02 LOOKBOOK</a>
+      <a href="#chapter2" class="nav-link" data-section="chapter2">03 ATELIER WIP</a>
+      <a href="#artist" class="nav-link" data-section="artist">04 ARTIST</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="soundToggle" class="pill-btn" type="button" aria-pressed="false" title="인트로 라운지 사운드 켜기/끄기">
+        <span class="sound-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-text">SOUND OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         00. FULLSCREEN 45s 3D EDITORIAL ARTBOOK INTRO FILM (CHILLHOP LOUNGE)
+         ==================================================================== -->
+    <section id="intro" class="hero-section" data-mood="cobalt">
+      <div class="hero-video-wrap">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          src="assets/hero-intro.mp4"
+          poster="assets/hero-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Lower-Left Unobstructed Editorial Title Overlay -->
+      <div class="hero-overlay-left" id="heroTitleCard">
+        <div class="hero-eyebrow">
+          <span class="cobalt-rule"></span>
+          <span>정화예술대학교 웹툰애니메이션과 · 2026 PORTFOLIO</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-en">SONG CHAERIN</span>
+          <span class="hero-title-kr">송채린 · 디지털 아트북 &amp; 룩북</span>
+        </h1>
+        <p class="hero-sub">
+          코발트 수면 아래의 고요한 초상에서 하이패션 매거진 커버, 서치라이트 어반 액션,
+          동양 기담과 골든아워 역광까지 — 완성작 8점과 아틀리에 작업기 4점을 한 권의 에디션으로 엮었습니다.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#contents" class="btn-primary">에디션 펼치기</a>
+          <button id="openFilmModalBtn" class="btn-cinema" type="button">▶ 풀영상 감상</button>
+          <button id="heroSoundBtn" class="btn-ghost" type="button">라운지 사운드 켜기</button>
+          <button id="heroPlayBtn" class="btn-icon" type="button" aria-label="영상 일시정지/재생" title="영상 일시정지 / 재생">❚❚</button>
+        </div>
+      </div>
+
+      <!-- Lower-Right Interactive 8-Act Chapter Jump Bar (Concept A Single Edition) -->
+      <aside class="hero-overlay-right" aria-label="45초 시네마틱 릴 챕터 탐색">
+        <div class="reel-meta">
+          <span class="reel-tag">45s 3D ARTBOOK REEL · 35mm FILM EDITION</span>
+          <span class="reel-time" id="reelTime">00:00 / 00:45</span>
+        </div>
+        <div class="reel-progress" id="reelProgress" role="slider" aria-label="영상 재생 위치" tabindex="0">
+          <div class="reel-progress-fill" id="reelProgressFill"></div>
+        </div>
+        <div class="reel-chapters" id="reelChapters">
+          <button type="button" class="chap-chip active" data-t="0.2">00 BOOK</button>
+          <button type="button" class="chap-chip" data-t="6.23">01 EDITORIAL</button>
+          <button type="button" class="chap-chip" data-t="12.40">02 ACTION</button>
+          <button type="button" class="chap-chip" data-t="18.51">03 SMOKE</button>
+          <button type="button" class="chap-chip" data-t="24.76">04 MARIONETTE</button>
+          <button type="button" class="chap-chip" data-t="31.12">05 GOLDEN</button>
+          <button type="button" class="chap-chip" data-t="35.59">06 WIP</button>
+          <button type="button" class="chap-chip" data-t="38.99">07 COBALT</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ====================================================================
+         01. P02 HOMAGE — INTERACTIVE HARDCOVER BOOK SPREAD CONTENTS
+         ==================================================================== -->
+    <section id="contents" class="contents-section" data-mood="editorial">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-index">01 / CONTENTS SPREAD</span>
+          <h2 class="section-title">Portfolio Table of Contents</h2>
+          <p class="section-desc">
+            송채린 학생의 포트폴리오 목차 구성을 디지털 인터랙티브 북 스프레드로 재해석했습니다.
+            각 항목에 마우스를 올리면 해당 챕터의 대표 원화가 즉시 펼쳐집니다.
+          </p>
+        </div>
+
+        <div class="book-spread" id="bookSpread">
+          <div class="book-page book-left">
+            <div class="book-left-top">
+              <span class="book-folio">JEONGHWA ARTS UNIV.</span>
+              <span class="book-folio">ISSUE 2026</span>
+            </div>
+            <div class="book-left-center">
+              <h3 class="book-contents-word">Contents</h3>
+              <div class="book-cobalt-bar"></div>
+              <p class="book-left-sub">
+                정화예술대학교 웹툰애니메이션과<br />
+                <strong>송채린 (SONG CHAERIN)</strong><br />
+                Editorial Lookbook &amp; Character Concept Archive
+              </p>
+            </div>
+            <div class="book-preview-window">
+              <img id="bookPreviewImg" src="assets/artworks/00_cobalt_cover.jpg" alt="챕터 대표 원화 미리보기" />
+              <div class="book-preview-cap" id="bookPreviewCap">COVER · 2026 PORTFOLIO — COBALT IMMERSION</div>
+            </div>
+          </div>
+
+          <div class="book-spine" aria-hidden="true"></div>
+
+          <div class="book-page book-right">
+            <div class="book-right-head">
+              <span>ARCHIVE INDEX</span>
+              <span>13 ORIGINAL PLATES</span>
+            </div>
+
+            <div class="book-toc-list">
+              <a href="#chapter1" class="toc-entry" data-preview="assets/artworks/02_paradoxe_editorial.jpg" data-cap="CHAPTER 1 · 08 FINISHED ILLUSTRATIONS">
+                <div class="toc-left">
+                  <span class="toc-chap">Chapter 1.</span>
+                  <span class="toc-en">Lookbook · Action · Oriental · Cinemascope</span>
+                </div>
+                <div class="toc-right">
+                  <span class="toc-kr">일러스트</span>
+                  <span class="toc-count">08 WORKS →</span>
+                </div>
+              </a>
+
+              <a href="#chapter2" class="toc-entry" data-preview="assets/artworks/09_wip_tigers.jpg" data-cap="CHAPTER 2 · 04 WORK-IN-PROGRESS STUDIES">
+                <div class="toc-left">
+                  <span class="toc-chap">Chapter 2.</span>
+                  <span class="toc-en">White Atelier Pinboard · Sketch to Lighting</span>
+                </div>
+                <div class="toc-right">
+                  <span class="toc-kr">현재 작업중인 일러스트</span>
+                  <span class="toc-count">04 WIP →</span>
+                </div>
+              </a>
+
+              <button type="button" class="toc-entry toc-cover-btn" id="openCoverBtn" data-preview="assets/artworks/00_cobalt_cover.jpg" data-cap="PLATE 00 · 2026 PORTFOLIO COVER ART">
+                <div class="toc-left">
+                  <span class="toc-chap">Plate 00.</span>
+                  <span class="toc-en">Cobalt Submerged Portrait Cover</span>
+                </div>
+                <div class="toc-right">
+                  <span class="toc-kr">표지 원화 확대 감상</span>
+                  <span class="toc-count">INSPECT ↗</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="book-stats-grid">
+              <div class="stat-cell">
+                <span class="stat-num">08</span>
+                <span class="stat-label">완성 일러스트 &amp; 시트</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-num">04</span>
+                <span class="stat-label">아틀리에 진행작 (WIP)</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-num">04</span>
+                <span class="stat-label">독립 전시 룸 포맷</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. CHAPTER 1 — BESPOKE 4-ROOM EDITORIAL EXHIBITION ARCHITECTURE
+         (Lookbook Diptych / Cinema Feature / Oriental Screen + Centerpiece / Panorama)
+         ==================================================================== -->
+    <section id="chapter1" class="chapter1-section" data-mood="editorial">
+      <div class="section-inner">
+        <div class="chapter-header-row">
+          <div>
+            <span class="section-index">02 / CHAPTER 1 · CURATED EXHIBITION ROOMS</span>
+            <h2 class="section-title">Editorial Lookbook &amp; Visual Rooms</h2>
+            <p class="section-desc">
+              작품마다 가장 어울리는 전시 액자와 타이포그래피 구성을 새롭게 설계했습니다.
+              원화를 클릭하면 정밀 감상실로 들어가며, 원화 바깥 영역을 클릭하면 바로 페이지로 돌아옵니다.
+            </p>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="전시 룸 필터">
+            <button type="button" class="filter-btn active" data-filter="all">ALL ROOMS (08)</button>
+            <button type="button" class="filter-btn" data-filter="editorial">LOOKBOOK (02)</button>
+            <button type="button" class="filter-btn" data-filter="action">CINEMA (01)</button>
+            <button type="button" class="filter-btn" data-filter="oriental">ORIENTAL (04)</button>
+            <button type="button" class="filter-btn" data-filter="cinematic">PANORAMA (01)</button>
+          </div>
+        </div>
+
+        <!-- 4 Bespoke Curatorial Rooms dynamically rendered by app.js -->
+        <div id="chapter1Rooms" class="curated-rooms"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. CHAPTER 2 — WORK IN PROGRESS (WHITE ARCHITECT'S PINBOARD ATELIER)
+         ==================================================================== -->
+    <section id="chapter2" class="chapter2-section" data-mood="wip">
+      <div class="section-inner">
+        <div class="section-head light-head">
+          <span class="section-index">03 / CHAPTER 2 · ATELIER DESK PINBOARD</span>
+          <h2 class="section-title">Work In Progress — Studio Pinboard</h2>
+          <p class="section-desc">
+            작업실 보드 위에 핀으로 고정해 둔 듯한 아틀리에 핀보드 레이아웃입니다.
+            러프 스케치부터 단색 배색, 조명 렌더링까지 송채린 학생의 완성 과정을 밀도 있게 살펴보세요.
+          </p>
+        </div>
+
+        <div id="chapter2Pinboard" class="atelier-pinboard"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. ARTIST PROFILE & FOOTER
+         ==================================================================== -->
+    <section id="artist" class="artist-section" data-mood="cobalt">
+      <div class="section-inner artist-grid">
+        <div class="artist-portrait-card">
+          <button type="button" class="artist-plate-btn" id="artistCoverBtn" aria-label="표지 원화 크게 보기">
+            <span class="live-eye-wrap" data-eye-key="00_cobalt_cover">
+              <img src="assets/artworks/00_cobalt_cover.jpg" alt="송채린 2026 포트폴리오 코발트 커버 원화" />
+              <canvas class="live-eye-canvas" aria-hidden="true"></canvas>
+              <span class="fx-tech-badge" aria-hidden="true">LIVE EYES · GAZE</span>
+            </span>
+            <span class="plate-badge">2026 COVER PLATE</span>
+          </button>
+        </div>
+
+        <div class="artist-bio">
+          <span class="section-index">04 / ARTIST PROFILE</span>
+          <h2 class="artist-name">송채린 <span>SONG CHAERIN</span></h2>
+          <p class="artist-affil">정화예술대학교 웹툰애니메이션과 · Department of Webtoon &amp; Animation</p>
+
+          <p class="artist-statement">
+            송채린의 화폭은 한 장르에 머무르지 않고 <strong>강렬한 색채 대비</strong>와 <strong>영화적 카메라 앵글</strong>을 중심으로 넓게 확장됩니다.
+            코발트 블루의 차가운 심해에서 붉은 실과 부적이 얽힌 동양 기담, 그리고 황금빛 역광이 번지는 초원까지 —
+            인물의 눈빛과 손끝의 디테일에 서사를 응축시키며, 화보 일러스트와 캐릭터 디자인 시트를 유기적으로 넘나드는 비주얼 스토리텔링을 탐구합니다.
+          </p>
+
+          <div class="artist-pillars">
+            <div class="pillar">
+              <span class="pillar-num">I</span>
+              <h4>Chromatic Identity</h4>
+              <p>코발트 블루·비취·주홍·골든아워 등 작품별 핵심 키 컬러로 첫 1초 만에 정서를 각인시키는 색채 설계.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">II</span>
+              <h4>Editorial Framing</h4>
+              <p>패션 매거진 커버 레이아웃, 로우 앵글 광각 투시, 16:10 와이드 역광 등 영화·화보 문법의 과감한 차용.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">III</span>
+              <h4>Character Craft</h4>
+              <p>전신 실루엣과 소재 질감(비늘·부적·연기·비단·깃털)을 컨셉 시트까지 일관되게 풀어내는 설계력.</p>
+            </div>
+          </div>
+
+          <div class="artist-contact-row">
+            <button type="button" class="btn-primary" id="copyEmailBtn" data-email="songchaerin.art@example.com">
+              연락처 이메일 복사
+            </button>
+            <button type="button" class="btn-cinema" id="artistFilmBtn">▶ 45초 풀영상 감상</button>
+            <a href="#intro" class="btn-ghost">상단으로 이동 ↑</a>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="section-inner footer-inner">
+          <span>© 2026 SONG CHAERIN · 정화예술대학교 웹툰애니메이션과</span>
+          <span>All original illustrations by Song Chaerin · Digital Artbook Edition</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       INTERACTIVE LIGHTBOX INSPECTION ROOM
+       (Click ANYWHERE outside main artwork / panel / topbar to close!)
+       ==================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-shell" id="lbShell">
+      <div class="lb-topbar">
+        <div class="lb-meta-mini">
+          <span id="lbPlateNum" class="lb-plate">PLATE 01</span>
+          <span id="lbTitleMini" class="lb-title-mini">WORK TITLE</span>
+        </div>
+
+        <div class="lb-modes" role="group" aria-label="감상 모드 전환">
+          <button type="button" class="lb-mode-btn active" data-mode="tilt">3D 조명</button>
+          <button type="button" class="lb-mode-btn" data-mode="loupe">2.5× 루페</button>
+          <button type="button" class="lb-mode-btn" data-mode="magazine">매거진 프레임</button>
+          <button type="button" class="lb-mode-btn" data-mode="contrast">색채 대비</button>
+        </div>
+
+        <div class="lb-top-right">
+          <button type="button" class="lb-util-btn" id="lbZenBtn" aria-pressed="false">ZEN 몰입</button>
+          <button type="button" class="lb-close-btn" id="lbCloseBtn" aria-label="닫기">✕</button>
+        </div>
+      </div>
+
+      <div class="lb-body">
+        <div class="lb-stage" id="lbStage" title="그림 바깥 배경을 클릭하면 닫힙니다">
+          <button type="button" class="lb-nav prev" id="lbPrev" aria-label="이전 작품">‹</button>
+          <div class="lb-frame-wrap" id="lbFrameWrap">
+            <!-- Luxury Editorial Magazine Masthead & Vertical Spine (visible in Magazine mode) -->
+            <div class="lb-mag-spine" aria-hidden="true">COLLECTOR'S MONOGRAPH · SONG CHAERIN · JEONGHWA ARTS UNIV.</div>
+            <div class="lb-mag-header" aria-hidden="true">
+              <div class="lb-mag-top-meta">
+                <span>ARCHIVE EDITION · 2026</span>
+                <span id="lbMagCat">EDITORIAL</span>
+                <span id="lbMagIssue">PLATE 01</span>
+              </div>
+              <div class="lb-mag-masthead">
+                <span class="lb-mag-wordmark">CHAERIN</span>
+                <span class="lb-mag-vol">VOL. 01</span>
+              </div>
+            </div>
+
+            <div class="lb-art-box" id="lbArtBox">
+              <img id="lbImg" src="" alt="" />
+              <canvas id="lbEyeCanvas" class="live-eye-canvas" aria-hidden="true"></canvas>
+              <!-- 3D Studio Lighting Rig (Spotlight Beam + Vignette Shadow Mask) -->
+              <div class="lb-shadow-mask" id="lbShadowMask" aria-hidden="true"></div>
+              <div class="lb-spotlight" id="lbSpotlight" aria-hidden="true"></div>
+              <!-- Color Contrast Interactive Split-Curtain Layer -->
+              <img id="lbContrastImg" class="lb-contrast-img" src="" alt="" aria-hidden="true" />
+              <div class="lb-split-line" id="lbSplitLine" aria-hidden="true">
+                <span class="lb-split-knob">◂ ▸</span>
+              </div>
+              <div class="lb-contrast-badges" aria-hidden="true">
+                <span class="lb-cb-left" id="lbContrastLeftTag">VALUE · 명도 대비</span>
+                <span class="lb-cb-right" id="lbContrastRightTag">CHROMA · 색채 강조</span>
+              </div>
+            </div>
+
+            <div class="lb-loupe" id="lbLoupe" aria-hidden="true"></div>
+
+            <!-- Interactive Color Contrast HUD Bar (visible in Contrast mode) -->
+            <div class="lb-contrast-hud" id="lbContrastHud">
+              <div class="lb-contrast-submodes" role="group" aria-label="색채 대비 분석 필터">
+                <button type="button" class="lb-csub-btn active" data-csub="value">명도 분할</button>
+                <button type="button" class="lb-csub-btn" data-csub="vivid">채도 부스트</button>
+                <button type="button" class="lb-csub-btn" data-csub="invert">보색 반전</button>
+              </div>
+              <div class="lb-contrast-palette" id="lbContrastPalette"></div>
+            </div>
+
+            <!-- Luxury Editorial Magazine Footer with Palette & Barcode (visible in Magazine mode) -->
+            <div class="lb-mag-footer" aria-hidden="true">
+              <div class="lb-mag-foot-left">
+                <span class="lb-mag-foot-en" id="lbMagTitle">TITLE</span>
+                <span class="lb-mag-foot-kr" id="lbMagTitleKr">작품 제목</span>
+              </div>
+              <div class="lb-mag-foot-right">
+                <div class="lb-mag-swatches" id="lbMagSwatches"></div>
+                <div class="lb-mag-barcode">
+                  <div class="lb-mag-bars"></div>
+                  <span>ISSN 2026-0430</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="lb-nav next" id="lbNext" aria-label="다음 작품">›</button>
+          <div class="lb-outside-hint" aria-hidden="true">그림 바깥 여백 클릭 또는 ESC로 페이지 돌아가기</div>
+        </div>
+
+        <aside class="lb-panel" id="lbPanel">
+          <div class="lb-panel-inner">
+            <div class="lb-cat-row">
+              <span id="lbCategory" class="lb-cat-badge">EDITORIAL</span>
+              <span id="lbStageBadge" class="lb-stage-badge">FINISHED</span>
+            </div>
+            <h3 id="lbTitleKr" class="lb-title-kr">작품 제목</h3>
+            <p id="lbTitleEn" class="lb-title-en">English Title</p>
+
+            <div class="lb-variant-bar" id="lbVariantBar" hidden>
+              <button type="button" class="variant-pill active" data-variant="main">완성 일러스트</button>
+              <button type="button" class="variant-pill" data-variant="alt">캐릭터 시트 비교</button>
+            </div>
+
+            <div class="lb-swatches" id="lbSwatches"></div>
+
+            <div class="lb-block">
+              <h4>CONCEPT · 작품 컨셉</h4>
+              <p id="lbConcept"></p>
+            </div>
+
+            <div class="lb-block">
+              <h4>VISUAL ANALYSIS · 연출 및 화풍 분석</h4>
+              <p id="lbAnalysis"></p>
+            </div>
+
+            <div class="lb-tags" id="lbTags"></div>
+            <p class="lb-hint">원화 바깥 여백 클릭 시 닫힘 · ← / → 작품 이동 · ESC 닫기</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       DEDICATED FULL-FILM CINEMA THEATER MODAL (45s UNOBSTRUCTED VIEWING)
+       ==================================================================== -->
+  <div id="filmModal" class="film-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="film-modal-backdrop" id="filmModalBackdrop"></div>
+    <div class="film-modal-box" id="filmModalBox">
+      <div class="film-modal-bar">
+        <div class="film-modal-title">
+          <span class="film-badge">45s MASTER FILM</span>
+          <span>SONG CHAERIN — THE 3D EDITORIAL ARTBOOK (35mm Edition)</span>
+        </div>
+        <div class="film-modal-actions">
+          <button type="button" class="film-util-btn" id="filmRestartBtn">↺ 처음부터</button>
+          <button type="button" class="film-close-btn" id="filmCloseBtn" aria-label="풀영상 닫기">✕</button>
+        </div>
+      </div>
+      <div class="film-video-shell">
+        <video
+          id="fullFilmVideo"
+          src="assets/hero-intro.mp4"
+          poster="assets/hero-poster.jpg"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+      <p class="film-modal-hint">영상 바깥 어두운 여백 클릭 또는 ESC 키로 포트폴리오로 돌아갑니다 · 플레이어 우하단 아이콘으로 전체화면 감상 가능</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
